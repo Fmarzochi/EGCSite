@@ -317,11 +317,23 @@ $ egc auto-update --repo-root /path/to/EGC`,
   },
   {
     cmd: 'egc team',
-    desc: 'The Team Brain over a git remote you own: init once per machine (the first machine prints the team key, the others join with --key), sync to pull the teammates\' sealed state and push yours, status for the last sync and its health.',
-    example: `$ egc team init --backend git --remote git@github.com:you/egc-memory
-$ egc team init --backend git --remote git@github.com:you/egc-memory --key <hex>
+    desc: "The Team Brain over a git remote you own: init once per machine (the first machine prints the team key, the others join with --key, typed and never shown), sync to pull the teammates' sealed state and push yours, status for the last sync and its health, autosync on or off, leave to step out keeping your own files. From v1.1.26: host makes this machine the vault of the team (a bare repository under ~/.egc, with the path this machine uses and the SSH address the others use), and invite and join pair a new machine by a short code shown on both screens, with no key to copy.",
+    example: `$ egc team host
+$ egc team init --backend git --remote git@github.com:you/egc-memory
+$ egc team invite
+$ egc team join
 $ egc team sync
 $ egc team status`,
+  },
+  {
+    cmd: 'egc mesh',
+    desc: 'From v1.1.26: your machines in real time, on top of the git sync. serve runs the central on one machine of the team (port 47470; --install keeps it back at every login as a service of your session; --no-announce and --host for a server), connect points a machine at it (with no address it finds the central of your team on the home network; a ws://, wss://, nats:// or tls:// address reaches a server), find lists the centrals that answered, status shows the machine, the central, the bridge and how many other machines are online, label names this machine for the others, and disconnect forgets the central. Presence, events, path locks and the sealed state document cross the machines in seconds; without a central every machine works alone with the git sync, as before.',
+    example: `$ egc mesh serve --install
+$ egc mesh connect
+$ egc mesh connect 192.168.1.50:47470
+$ egc mesh find
+$ egc mesh label "desk at home"
+$ egc mesh status`,
   },
   {
     cmd: 'egc telemetry',
@@ -401,7 +413,9 @@ const PT_DESC: Record<string, string> = {
   'egc verify':
     'Roda o comando de verificação do projeto e registra um comprovante para o gate de commit.',
   'egc team':
-    'Sincronização da memória da equipe por um remoto git: init uma vez por máquina, sync para trazer e enviar lições, status para ver a saúde.',
+    'O Team Brain por um remoto git seu: init uma vez por máquina (a primeira imprime a chave do time, as outras entram com --key, digitada e nunca mostrada), sync para trazer o estado selado dos colegas e enviar o seu, status para a última sincronização e a saúde dela, autosync liga ou desliga, leave sai do time mantendo os seus arquivos. A partir da v1.1.26: host faz desta máquina o cofre do time (um repositório bare em ~/.egc, com o caminho que esta máquina usa e o endereço SSH que as outras usam), e invite e join emparelham uma máquina nova por um código curto mostrado nas duas telas, sem chave para copiar.',
+  'egc mesh':
+    'A partir da v1.1.26: as suas máquinas em tempo real, por cima da sincronização git. serve roda a central numa máquina do time (porta 47470; --install a mantém de volta a cada login como serviço da sua sessão; --no-announce e --host para um servidor), connect aponta uma máquina para ela (sem endereço, acha a central do seu time na rede de casa; um endereço ws://, wss://, nats:// ou tls:// alcança um servidor), find lista as centrais que responderam, status mostra a máquina, a central, a ponte e quantas outras máquinas estão online, label dá nome a esta máquina para as outras, e disconnect esquece a central. Presença, eventos, travas de caminho e o documento de estado selado cruzam as máquinas em segundos; sem central, cada máquina trabalha sozinha com a sincronização git, como antes.',
   'egc telemetry':
     'Telemetria anônima de uso, perguntada uma vez na primeira execução do install, do doctor ou do init: status, on, off.',
   'egc session-inspect':

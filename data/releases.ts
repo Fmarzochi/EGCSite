@@ -8,6 +8,13 @@ export interface Release {
 
 export const releases: Release[] = [
   {
+    title: 'EGC v1.1.26',
+    pubDate: new Date('2026-12-24'),
+    description:
+      'Team Brain for one person, complete: five weeks and more than a hundred pull requests since v1.1.25. Your machines in one mesh: egc mesh serve runs the central on a machine of yours (as a service of your session, found on the home network or reached by address, or over a NATS server you already run), presence, events, path locks and the sealed state document cross the machines in seconds on top of the git sync, a new machine joins by a short code shown on both screens, egc team host makes a machine of yours the vault, and a bridge that loses its central notices within 75 seconds and reconnects. The rest of the memory travels with the sync (the user-wide memory, the lessons, the decisions and the working memory as sealed records), a forgotten memory is forgotten on every machine, a fork shares the memory of the repository it came from, and the state names the machine that wrote it. Twenty-nine tools pull and push the Team Brain around the session. The installer registers the MCP servers before the cognitive bootstrap and runs its doctor last, Dependabot keeps the three manifests in step, the dashboard says when its port is taken, and two security advisories are published with credit to their reporters. Proved on Linux, macOS and Windows runners and in containers before the tag. With thanks to Akisolu (Windows field tests, the dependency audit and the egc verify fix), Ata Husain (the Team Brain guide and the four field bugs of the sync), Eran Gepstein and Aleksandr (the two security reports), Gautam Kumar (the lock protocol of the store) and Luan Silva (Zed on Windows).',
+    link: 'https://github.com/Fmarzochi/EGC/releases/tag/v1.1.26',
+  },
+  {
     title: 'EGC v1.1.25',
     pubDate: new Date('2026-11-16'),
     description:

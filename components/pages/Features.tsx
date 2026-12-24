@@ -74,7 +74,7 @@ const COPY: Record<Lang, Copy> = {
       },
       {
         title: 'Your machines in one mesh',
-        desc: 'Arriving in v1.1.26, on main today: one of your machines runs the central (egc mesh serve, as a service of your session), the others find it on the home network or reach it by address, and from then on presence, events, path locks and the sealed state document cross the machines in seconds, on top of the git sync. A new machine joins the team by a short code shown on both screens, egc team host makes a machine of yours the vault, and a machine that slept reconnects by itself and receives what it missed. Everything that crosses is sealed with a key derived from the team key; the central never reads it.',
+        desc: 'Since v1.1.26: one of your machines runs the central (egc mesh serve, as a service of your session), the others find it on the home network or reach it by address, and from then on presence, events, path locks and the sealed state document cross the machines in seconds, on top of the git sync. A new machine joins the team by a short code shown on both screens, egc team host makes a machine of yours the vault, and a machine that slept reconnects by itself and receives what it missed. Everything that crosses is sealed with a key derived from the team key; the central never reads it.',
         icon: '🛰️',
       },
       {
@@ -188,7 +188,7 @@ const COPY: Record<Lang, Copy> = {
       },
       {
         title: 'As suas máquinas numa só malha',
-        desc: 'Chega na v1.1.26, já na main: uma das suas máquinas roda a central (egc mesh serve, como serviço da sua sessão), as outras a acham na rede de casa ou a alcançam pelo endereço, e daí em diante presença, eventos, travas de caminho e o documento de estado selado cruzam as máquinas em segundos, por cima da sincronização git. Uma máquina nova entra no time por um código curto mostrado nas duas telas, egc team host faz de uma máquina sua o cofre, e uma máquina que dormiu reconecta sozinha e recebe o que perdeu. Tudo o que cruza é selado com uma chave derivada da chave do time; a central nunca lê.',
+        desc: 'Desde a v1.1.26: uma das suas máquinas roda a central (egc mesh serve, como serviço da sua sessão), as outras a acham na rede de casa ou a alcançam pelo endereço, e daí em diante presença, eventos, travas de caminho e o documento de estado selado cruzam as máquinas em segundos, por cima da sincronização git. Uma máquina nova entra no time por um código curto mostrado nas duas telas, egc team host faz de uma máquina sua o cofre, e uma máquina que dormiu reconecta sozinha e recebe o que perdeu. Tudo o que cruza é selado com uma chave derivada da chave do time; a central nunca lê.',
         icon: '🛰️',
       },
       {

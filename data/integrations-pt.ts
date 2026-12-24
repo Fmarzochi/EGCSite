@@ -17,7 +17,7 @@ export const SUPPORT_LEVEL_SUMMARY_PT: Record<SupportLevel, string> = {
 };
 
 const notRegistered = (name: string) =>
-  `Não registrados: o egc init e os instaladores gravam os servidores em 24 das 29 ferramentas, e ${name} não é uma delas. Se ela tiver uma configuração de MCP própria, você pode adicioná-los à mão.`;
+  `Não registrados: o egc init e os instaladores gravam os servidores em 27 das 29 ferramentas, e ${name} não é uma delas, porque não documenta arquivo de configuração de MCP. Se ganhar um, você pode adicioná-los à mão.`;
 
 const SHIM = 'Token Crusher pelo shim no nível do PATH';
 
@@ -61,7 +61,7 @@ export const INTEGRATIONS_PT: Record<string, IntegrationText> = {
   },
   codebuddy: {
     installs: 'Skills em .codebuddy/skills/<name>/SKILL.md em cada projeto; injeção de contexto.',
-    mcp: notRegistered('o CodeBuddy'),
+    mcp: 'Registrados pelo egc init em mcpServers de ~/.codebuddy/.mcp.json (o primeiro que existir dos três nomes que o CodeBuddy documenta), quando ~/.codebuddy, um desses arquivos ou o codebuddy no PATH estiver presente.',
     hooks: `Guardian pelos hooks que o adaptador liga na configuração do CodeBuddy do projeto; ${SHIM}.`,
     meshSignal: null,
   },
@@ -105,7 +105,7 @@ export const INTEGRATIONS_PT: Record<string, IntegrationText> = {
   trae: {
     installs:
       'Skills em .trae/skills/<name>/ em cada projeto; commands, agents, rules e o protocolo de memória pelo script de instalação do Trae (TRAE_ENV=cn para o Trae CN).',
-    mcp: notRegistered('o Trae'),
+    mcp: 'Registrados pelo destino de projeto em .trae/mcp.json, que o Trae lê quando o Project MCP está ativado nas configurações; o arquivo global dele é gerido pela própria interface, num caminho que a documentação não nomeia, e fica intocado.',
     hooks: 'Hooks em .trae/hooks.json.',
     meshSignal:
       'O mesmo arquivo de hooks injeta o aviso da malha; a saída do hook vira contexto do modelo.',
@@ -142,7 +142,7 @@ export const INTEGRATIONS_PT: Record<string, IntegrationText> = {
   cline: {
     installs:
       'Regras achatadas em .clinerules/ em cada projeto, com nomes de arquivo prefixados para não colidirem.',
-    mcp: notRegistered('o Cline'),
+    mcp: 'Registrados pelo egc init em mcpServers de ~/.cline/data/settings/cline_mcp_settings.json, o arquivo que a CLI do Cline lê (ou o que CLINE_MCP_SETTINGS_PATH nomear); a extensão do VS Code guarda as configurações no armazenamento do editor, num caminho que a documentação não nomeia, e não é gravada.',
     hooks: `Guardian pelo hook PreToolUse em .clinerules/hooks, que a extensão do VS Code e a CLI do Cline rodam (as ferramentas de terminal das duas, execute_command e run_commands, são avaliadas); ${SHIM}.`,
     meshSignal: null,
   },

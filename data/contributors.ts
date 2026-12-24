@@ -1,8 +1,16 @@
 import championHistoryData from './champion-history.json';
+import { compareByRank, foldAliases, rankMetrics } from '../lib/hall-rank';
 
 export const OWNER = 'Fmarzochi';
 export const REPO = 'EGC';
 export const EXCLUDED = new Set([OWNER, 'dependabot[bot]', 'github-actions[bot]']);
+
+// Second accounts whose e-mail GitHub maps a commit to. The squash of #1056
+// (Tyr1onX, +296) surfaces in the stats under lvcyber, a stray card of one
+// commit while his own card loses it; both count for the person.
+export const ACCOUNT_ALIASES: Record<string, string> = {
+  lvcyber: 'Tyr1onX',
+};
 
 export type Tier = 'core' | 'gold' | 'silver' | 'community';
 
@@ -235,24 +243,27 @@ export async function fetchContributors(githubToken?: string): Promise<{
 
       if (!statsRes || statsRes.status === 202 || !statsRes.ok) throw new Error('GitHub API not ready');
 
-      const statsData = await statsRes.json() as RawStat[];
+      const statsData = foldAliases(await statsRes.json() as RawStat[], ACCOUNT_ALIASES);
 
       const additionsByLogin = new Map<string, number>();
       for (const c of statsData) {
         additionsByLogin.set(c.author.login, c.weeks.reduce((sum, w) => sum + w.a, 0));
       }
 
+      // The API counts the commits an account still owns; the highlight holds
+      // the numbers recorded when the pull requests merged. A card takes the
+      // larger of the two, so an account that moved, was deleted or landed
+      // through a co-authored squash keeps the place its work earned.
       const contributors = statsData
         .filter(c => !EXCLUDED.has(c.author.login) && !c.author.login.includes('[bot]'))
-        .sort((a, b) => {
-          if (b.total !== a.total) return b.total - a.total;
-          // Tie on commit count: rank ties by total lines added, same rule used for the monthly champion.
-          return (additionsByLogin.get(b.author.login) ?? 0) - (additionsByLogin.get(a.author.login) ?? 0);
-        })
         .map(c => {
-          const additions = c.weeks.reduce((sum, w) => sum + w.a, 0);
           const info = highlights[c.author.login];
-          const commits = c.total;
+          const { commits, additions } = rankMetrics({
+            apiCommits: c.total,
+            apiAdditions: additionsByLogin.get(c.author.login) ?? 0,
+            recordedCommits: info?.commits,
+            recordedAdditions: info?.additions,
+          });
           return {
             login: c.author.login,
             name: info?.name ?? c.author.login,
@@ -267,8 +278,9 @@ export async function fetchContributors(githubToken?: string): Promise<{
           };
         });
 
-      // Testers and reporters credited before their first merged commit: present in
-      // highlights, absent from the commit stats, listed after everyone with commits.
+      // Testers and reporters credited before their first merged commit, and
+      // contributors whose account the stats no longer see: present in
+      // highlights, absent from the commit stats, ranked by their record.
       const listed = new Set(contributors.map(c => c.login));
       for (const [login, info] of Object.entries(highlights)) {
         if (listed.has(login)) continue;
@@ -286,6 +298,7 @@ export async function fetchContributors(githubToken?: string): Promise<{
         });
       }
       if (contributors.length === 0) throw new Error('Empty contributor list');
+      contributors.sort(compareByRank);
 
       cachedResult = { contributors, champion: computeMonthlyChampion(statsData) };
       return cachedResult;
